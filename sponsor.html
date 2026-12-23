@@ -83,15 +83,29 @@ body {
 
 .hero-eyebrow {
   display: inline-block;
-  font-size: 13px;
+  color: #FFEBB8;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(242, 223, 172, 0.58);
+  padding: 10px 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+.hero-eyebrow .ev-date {
+  display: block;
+  font-size: clamp(17px, 4.6vw, 21px);
+  font-weight: 800;
+  color: #FFF3CF;
+}
+
+.hero-eyebrow .ev-place {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(14px, 3.8vw, 16px);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #F2DFAC;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(242, 223, 172, 0.35);
-  padding: 5px 14px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  color: #F4E6BE;
 }
 
 .hero h1 {
@@ -511,7 +525,10 @@ body {
 <body>
 
 <header class="hero">
-  <div class="hero-eyebrow">2027년 1월 6일(수) · 이·취임식</div>
+  <div class="hero-eyebrow">
+    <span class="ev-date">2027년 1월 6일(수) 18:30</span>
+    <span class="ev-place">더퀸 4층 파빌리온 홀 · <span class="nw">이·취임식</span></span>
+  </div>
   <h1>데일카네기 포항CEO 독서클럽<br>소중한 찬조 감사합니다</h1>
   <div class="hero-slogan">“좋은 책, 좋은 사람, 함께하는 우리”</div>
 </header>
