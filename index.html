@@ -154,6 +154,46 @@ body {
   gap: 8px;
 }
 
+.roster-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.roster-head {
+  background: linear-gradient(135deg, #42215B 0%, #5A3A7A 100%);
+  color: #FFFFFF;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.roster-head h2 {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(20px, 5vw, 22px);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.roster-count-pill {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  color: #42215B;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.roster-body {
+  padding: 16px 20px 18px;
+}
+
 /* Roster Controls */
 .controls {
   display: flex;
@@ -519,22 +559,24 @@ body {
 
 <main class="wrap">
   <!-- 1. Roster Card FIRST -->
-  <section class="card">
-    <h2 class="card-title">
-      <span>27년 연회비 입금 명단</span>
-      <span id="visibleCount" style="font-family:Pretendard,sans-serif;font-size:13.5px;font-weight:700;color:var(--peri-deep);">총 9명</span>
-    </h2>
-
-    <div class="controls">
-      <input class="search-input" type="search" id="searchInput" placeholder="이름 또는 기수 검색 (예: 18기)">
-      <div class="sort-tabs" role="tablist" aria-label="정렬 방식">
-        <button class="sort-btn active" type="button" data-sort="order">입금순</button>
-        <button class="sort-btn" type="button" data-sort="gen">기수순</button>
-        <button class="sort-btn" type="button" data-sort="name">가나다</button>
-      </div>
+  <section class="card roster-card">
+    <div class="roster-head">
+      <h2>27년 연회비 입금 명단</h2>
+      <span id="visibleCount" class="roster-count-pill">총 9명</span>
     </div>
 
-    <ul class="ledger" id="ledgerList"></ul>
+    <div class="roster-body">
+      <div class="controls">
+        <input class="search-input" type="search" id="searchInput" placeholder="이름 또는 기수 검색 (예: 18기)">
+        <div class="sort-tabs" role="tablist" aria-label="정렬 방식">
+          <button class="sort-btn active" type="button" data-sort="order">입금순</button>
+          <button class="sort-btn" type="button" data-sort="gen">기수순</button>
+          <button class="sort-btn" type="button" data-sort="name">가나다</button>
+        </div>
+      </div>
+
+      <ul class="ledger" id="ledgerList"></ul>
+    </div>
   </section>
 
   <!-- 2. Account Card -->
