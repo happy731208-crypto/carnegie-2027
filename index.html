@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 데일카네기 포항CEO 독서클럽">
+<meta property="og:description" content="27년 연회비 입금 명단 및 입금 계좌 안내 · 매주 월요일 아침 6시 화인갤러리카페">
+<meta property="og:image" content="https://happy731208-crypto.github.io/carnegie-2027/poster.jpg">
+<title>데일카네기 포항CEO 독서클럽 2027</title>
+<style>
+/*
+  Three physical objects this page could be:
+  1. A clothbound deep-forest library ledger.
+  2. The official 2027 Dale Carnegie Pohang CEO Reading Club recruiting poster mounted on a soft periwinkle gallery wall.
+  3. A brushed-silver bank passbook opened flat.
+
+  Chosen: #2 Official 2027 Dale Carnegie Pohang CEO Reading Club poster palette (#6F86C3 periwinkle blue ground,
+  #42215B deep Carnegie plum ink accent, crisp #FFFFFF gallery cards) so the user's supplied poster integrates
+  seamlessly as the living backdrop & centerpiece rather than clashing with an unrelated color theme.
+*/
+
+:root {
+  --peri: #6F86C3;
+  --peri-deep: #5269A6;
+  --peri-soft: #EEF2FA;
+  --plum: #42215B;
+  --plum-soft: #F3EDF7;
+  --bg: #EEF2F9;
+  --card: #FFFFFF;
+  --ink: #1F2433;
+  --ink-soft: #4B5368;
+  --ink-muted: #767E94;
+  --line: #DCE2F0;
+  --line-soft: #EBEEF6;
+  --ok-bg: #E5F3ED;
+  --ok-ink: #195E45;
+  --gold: #E8B84B;
+  --shadow: 0 12px 32px rgba(42, 54, 92, 0.10);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --peri: #7D95D1;
+    --peri-deep: #4A609B;
+    --peri-soft: #1E2538;
+    --plum: #D4B4EC;
+    --plum-soft: #2C2138;
+    --bg: #121622;
+    --card: #1B2030;
+    --ink: #F1F3FA;
+    --ink-soft: #C4C9DB;
+    --ink-muted: #8F96AD;
+    --line: #2F364B;
+    --line-soft: #252B3E;
+    --ok-bg: #19382E;
+    --ok-ink: #96DEC2;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(44px + env(safe-area-inset-bottom));
+}
+
+/* Poster Backdrop Hero */
+.poster-stage {
+  position: relative;
+  overflow: hidden;
+  padding: calc(20px + env(safe-area-inset-top)) 16px 40px;
+  background: var(--peri);
+}
+
+.poster-bg-blur {
+  position: absolute;
+  inset: -24px;
+  background-image: url("poster.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  filter: blur(22px) saturate(1.08);
+  opacity: 0.45;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.poster-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(82, 105, 166, 0.55) 0%, rgba(111, 134, 195, 0.72) 60%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.poster-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.poster-frame {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(25, 34, 68, 0.26);
+  background: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.poster-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--plum);
+  box-shadow: 0 4px 14px rgba(31, 36, 51, 0.08);
+}
+
+/* Main Content */
+.wrap {
+  max-width: 720px;
+  margin: -18px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 3;
+}
+
+@media (min-width: 760px) {
+  .wrap {
+    max-width: 820px;
+    padding: 0 24px;
+    gap: 20px;
+  }
+}
+
+.top-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-width: 0;
+}
+
+.card-title {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: var(--plum);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Account Card */
+.fee-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.fee-label {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.fee-amount {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--plum);
+  letter-spacing: -0.02em;
+}
+
+.bank-box {
+  background: var(--peri-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.bank-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--peri-deep);
+  margin-bottom: 4px;
+}
+
+.acct-num {
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin-bottom: 6px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.holder {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--plum);
+  color: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-primary { background: var(--peri); color: #121622; }
+}
+
+.btn-secondary {
+  background: var(--peri-soft);
+  color: var(--plum);
+  border: 1px solid var(--line);
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.hint strong { color: var(--ink); }
+
+.notice-box {
+  margin-top: 12px;
+  background: var(--peri-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.notice-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.notice-area {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+  resize: none;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Summary Card */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .stats {
+    grid-template-columns: 1fr;
+    align-content: center;
+    height: calc(100% - 58px);
+  }
+}
+
+.stat-box {
+  background: var(--plum-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.stat-val {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(22px, 5vw, 26px);
+  font-weight: 700;
+  color: var(--plum);
+  letter-spacing: -0.02em;
+}
+
+.stat-unit {
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-left: 2px;
+}
+
+.updated-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* Meeting Info Card */
+.info-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  align-items: baseline;
+}
+
+.info-key {
+  font-weight: 700;
+  color: var(--peri-deep);
+}
+
+.info-val {
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.info-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.contact-list {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.contact-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--peri-soft);
+  border: 1px solid var(--line-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+
+.contact-role {
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.contact-num {
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+/* Roster Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.search-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--peri-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.search-input:focus {
+  outline: 2px solid var(--peri);
+  outline-offset: -1px;
+}
+
+.sort-tabs {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--peri-soft);
+}
+
+.sort-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.sort-btn.active {
+  background: var(--plum);
+  color: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  .sort-btn.active { background: var(--peri); color: #121622; }
+}
+
+/* Member Ledger List */
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.row-no {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.row-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.row-gen {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--peri-deep);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--peri-soft);
+  border: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+
+.row-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Footer Guide */
+.footer-card {
+  text-align: center;
+  padding: 18px 20px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.prompt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--plum-soft);
+  border: 1px solid var(--line);
+  color: var(--plum);
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--plum);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 99;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+
+<header class="poster-stage">
+  <div class="poster-bg-blur" aria-hidden="true"></div>
+  <div class="poster-bg-veil" aria-hidden="true"></div>
+  <div class="poster-inner">
+    <div class="poster-frame">
+      <img src="poster.jpg" alt="2027 데일카네기 포항CEO 독서클럽 회원모집 포스터">
+    </div>
+    <div class="hero-pills">
+      <span class="hero-pill">매주 월요일 아침 6시</span>
+      <span class="hero-pill">화인갤러리카페</span>
+      <span class="hero-pill">연회비 12만 원 · 상시 모집</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Roster Card -->
+  <section class="card">
+    <h2 class="card-title">
+      <span>27년 연회비 입금 명단</span>
+      <span id="visibleCount" style="font-family:Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--ink-soft);">총 9명</span>
+    </h2>
+
+    <div class="controls">
+      <input class="search-input" type="search" id="searchInput" placeholder="이름 또는 기수 검색 (예: 18기)">
+      <div class="sort-tabs" role="tablist" aria-label="정렬 방식">
+        <button class="sort-btn active" type="button" data-sort="order">입금순</button>
+        <button class="sort-btn" type="button" data-sort="gen">기수순</button>
+        <button class="sort-btn" type="button" data-sort="name">가나다</button>
+      </div>
+    </div>
+
+    <ul class="ledger" id="ledgerList"></ul>
+  </section>
+
+  <!-- Account Card -->
+  <article class="card">
+    <h2 class="card-title">연회비 입금 안내</h2>
+    <div class="fee-row">
+      <span class="fee-label">2027년 연회비</span>
+      <span class="fee-amount">120,000원</span>
+    </div>
+    <div class="bank-box">
+      <div class="bank-name">NH농협</div>
+      <div class="acct-num" id="acctText">351-1417-4232-23</div>
+      <div class="holder">예금주 · <strong>박지은(카네기 독서클럽)</strong></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="copyAcctBtn">계좌번호 선택</button>
+      <button class="btn btn-secondary" type="button" id="copyNoticeBtn">단톡방 공지 보기</button>
+    </div>
+    <div id="noticeBox" class="notice-box" hidden>
+      <div class="notice-label">아래 문구를 길게 눌러 복사해 단톡방에 붙여넣으세요</div>
+      <textarea id="noticeArea" class="notice-area" readonly rows="11"></textarea>
+    </div>
+    <p class="hint">입금하실 때 보내는 분 이름을 <strong>「기수+이름」</strong>(예: 18기 박지은)으로 적어 주시면 빠르게 확인됩니다.</p>
+  </article>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const FEE = 120000;
+  const ACCT = "351-1417-4232-23";
+  const BANK = "농협";
+  const HOLDER = "박지은(카네기 독서클럽)";
+
+  // Initial confirmed roster. Extra entries saved in localStorage as "m_010", etc.
+  // Removed entries marked with "del_<id>" = "1".
+  const SEED_MEMBERS = [
+    { id: "m_001", order: 1, name: "이선경", gen: 23 },
+    { id: "m_002", order: 2, name: "조정선", gen: 18 },
+    { id: "m_003", order: 3, name: "박재연", gen: 17 },
+    { id: "m_004", order: 4, name: "박지은", gen: 18 },
+    { id: "m_005", order: 5, name: "임시우", gen: 15 },
+    { id: "m_006", order: 6, name: "손영미", gen: 17 },
+    { id: "m_007", order: 7, name: "김명호", gen: 27 },
+    { id: "m_008", order: 8, name: "한지웅", gen: 25 },
+    { id: "m_009", order: 9, name: "김지민", gen: 26 }
+  ];
+
+  function loadMembers() {
+    const map = new Map();
+    for (const item of SEED_MEMBERS) map.set(item.id, item);
+
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith("m_")) {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name && parsed.gen !== undefined) {
+            map.set(key, {
+              id: key,
+              order: Number(parsed.order) || 999,
+              name: String(parsed.name).trim(),
+              gen: Number(parsed.gen)
+            });
+          }
+        }
+      }
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith("del_") && localStorage.getItem(key) === "1") {
+          map.delete(key.slice(4));
+        }
+      }
+    } catch (_) {}
+
+    return Array.from(map.values()).sort((a, b) => a.order - b.order);
+  }
+
+  function loadUpdatedDate() {
+    try {
+      const v = localStorage.getItem("meta_updated");
+      if (v) return v;
+    } catch (_) {}
+    return "2026.12.23";
+  }
+
+  let allMembers = loadMembers();
+  let sortMode = "order";
+  let query = "";
+
+  const ledgerList = document.getElementById("ledgerList");
+  const visibleCount = document.getElementById("visibleCount");
+  const searchInput = document.getElementById("searchInput");
+  const toastEl = document.getElementById("toast");
+  const noticeBox = document.getElementById("noticeBox");
+  const noticeArea = document.getElementById("noticeArea");
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
+  }
+
+  function selectElementText(el) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function tryCopyText(text, msg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    showToast(ok ? msg : "길게 눌러 복사해 주세요");
+    return ok;
+  }
+
+  function render() {
+    const count = allMembers.length;
+    const q = query.trim().toLowerCase();
+    const list = allMembers.filter((m) => {
+      if (!q) return true;
+      const genStr = m.gen + "기";
+      return m.name.toLowerCase().includes(q) || genStr.includes(q) || String(m.gen).includes(q);
+    });
+
+    if (sortMode === "gen") {
+      list.sort((a, b) => a.gen - b.gen || a.name.localeCompare(b.name, "ko"));
+    } else if (sortMode === "name") {
+      list.sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    } else {
+      list.sort((a, b) => a.order - b.order);
+    }
+
+    visibleCount.textContent = q ? ("검색 " + list.length + "명") : ("총 " + count + "명");
+    ledgerList.textContent = "";
+
+    if (!list.length) {
+      const li = document.createElement("li");
+      li.className = "empty-state";
+      li.textContent = "검색 조건에 맞는 입금자가 없습니다.";
+      ledgerList.appendChild(li);
+      return;
+    }
+
+    list.forEach((m, idx) => {
+      const li = document.createElement("li");
+      li.className = "ledger-row";
+
+      const no = document.createElement("span");
+      no.className = "row-no";
+      no.textContent = String(idx + 1);
+
+      const name = document.createElement("span");
+      name.className = "row-name";
+      name.textContent = m.name;
+
+      const gen = document.createElement("span");
+      gen.className = "row-gen";
+      gen.textContent = m.gen + "기";
+
+      const badge = document.createElement("span");
+      badge.className = "row-badge";
+      badge.textContent = "입금확인";
+
+      li.appendChild(no);
+      li.appendChild(name);
+      li.appendChild(gen);
+      li.appendChild(badge);
+      ledgerList.appendChild(li);
+    });
+  }
+
+  function buildKakaoNotice() {
+    const lines = [
+      "📘 2027 데일카네기 포항CEO 독서클럽 회원모집",
+      "• 일시: 매주 월요일 아침 6시",
+      "• 장소: 화인갤러리카페 (포항시 남구 희망대로 1251-7)",
+      "• 회비: 연회비 12만 원 (상시 모집)",
+      "• 계좌: " + BANK + " " + ACCT,
+      "• 예금주: " + HOLDER,
+      "※ 입금자명은 '기수+이름'으로 부탁드립니다.",
+      "",
+      "📘 27년 연회비 입금 명단 (총 " + allMembers.length + "명)"
+    ];
+    allMembers.forEach((m, i) => {
+      lines.push((i + 1) + ". " + m.name + " " + m.gen + "기");
+    });
+    return lines.join("\n");
+  }
+
+  document.getElementById("copyAcctBtn").addEventListener("click", () => {
+    const acctEl = document.getElementById("acctText");
+    selectElementText(acctEl);
+    tryCopyText(BANK + " " + ACCT + " " + HOLDER, "계좌번호를 복사했어요!");
+  });
+
+  document.getElementById("copyNoticeBtn").addEventListener("click", () => {
+    noticeArea.value = buildKakaoNotice();
+    noticeBox.hidden = !noticeBox.hidden;
+    if (!noticeBox.hidden) {
+      noticeArea.focus();
+      noticeArea.select();
+      tryCopyText(noticeArea.value, "단톡방 공지를 복사했어요!");
+    }
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    query = e.target.value || "";
+    render();
+  });
+
+  document.querySelectorAll(".sort-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".sort-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      sortMode = btn.dataset.sort || "order";
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
