@@ -285,10 +285,10 @@ body {
 
 .ledger-row {
   display: grid;
-  grid-template-columns: 32px 1fr auto auto;
+  grid-template-columns: 32px 1fr auto;
   align-items: center;
   gap: 10px;
-  padding: 13px 4px;
+  padding: 13px 6px;
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -860,14 +860,9 @@ body {
       gen.className = "row-gen";
       gen.textContent = m.gen + "기";
 
-      const badge = document.createElement("span");
-      badge.className = "row-badge";
-      badge.textContent = "입금확인";
-
       li.appendChild(no);
       li.appendChild(name);
       li.appendChild(gen);
-      li.appendChild(badge);
       ledgerList.appendChild(li);
     });
   }
