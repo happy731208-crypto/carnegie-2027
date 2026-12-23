@@ -55,10 +55,13 @@ body {
 }
 
 .hero {
-  background: linear-gradient(155deg, #2E1542 0%, #4A2566 62%, #6E4A2C 100%);
+  background:
+    linear-gradient(180deg, rgba(32, 16, 46, 0.72) 0%, rgba(46, 21, 66, 0.78) 65%, rgba(46, 21, 66, 0.90) 100%),
+    url('sponsor-books-bg.jpg') center center / cover no-repeat;
   color: #FFFFFF;
-  padding: calc(30px + env(safe-area-inset-top)) 20px 44px;
+  padding: calc(36px + env(safe-area-inset-top)) 20px 48px;
   text-align: center;
+  position: relative;
 }
 
 .hero::after {
@@ -444,6 +447,42 @@ body {
   font-weight: 700;
 }
 
+.alumni-banner {
+  background:
+    linear-gradient(160deg, rgba(46, 21, 66, 0.84) 0%, rgba(74, 37, 102, 0.86) 100%),
+    url('sponsor-books-bg.jpg') center bottom / cover no-repeat;
+  border: 1.5px solid #C9A353;
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  color: #FFFFFF;
+  box-shadow: var(--shadow);
+}
+
+.alumni-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: #F2DFAC;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.alumni-slogan {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(24px, 6.4vw, 31px);
+  font-weight: 800;
+  color: #FFF4D2;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.alumni-sub {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 /* Posters */
 .poster-stack {
   display: flex;
@@ -470,7 +509,7 @@ body {
 <header class="hero">
   <div class="hero-eyebrow">2027년 1월 6일(수) · 이·취임식</div>
   <h1>데일카네기 포항CEO 독서클럽<br>소중한 찬조 감사합니다</h1>
-  <div class="hero-slogan">“카네기답게, 나답게”</div>
+  <div class="hero-slogan">“좋은 책, 좋은 사람, 함께하는 우리”</div>
 </header>
 
 <main class="wrap">
@@ -484,8 +523,7 @@ body {
 
     <div class="thank-note">
       귀한 정성 보내 주신 모든 분들께 진심으로 감사드리며,<br>
-      <strong>“카네기답게, 나답게”</strong><br>
-      함께 성장하는 <strong>2027년 데일카네기 포항CEO 독서클럽</strong>이 되겠습니다.
+      <strong>함께 성장하는 2027년 데일카네기 포항CEO 독서클럽</strong>이 되겠습니다.
     </div>
   </section>
 
@@ -577,6 +615,13 @@ body {
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- 5. Alumni Slogan Closing Banner -->
+  <section class="alumni-banner">
+    <div class="alumni-eyebrow">2027 포항카네기 총동문회 슬로건</div>
+    <p class="alumni-slogan">“카네기답게, 나답게”</p>
+    <p class="alumni-sub">데일카네기 포항CEO 독서클럽</p>
   </section>
 </main>
 
