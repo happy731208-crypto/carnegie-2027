@@ -521,6 +521,42 @@ body {
   height: auto;
 }
 
+.alumni-banner {
+  background:
+    linear-gradient(160deg, rgba(46, 21, 66, 0.84) 0%, rgba(74, 37, 102, 0.86) 100%),
+    url('sponsor-books-bg.jpg') center bottom / cover no-repeat;
+  border: 1.5px solid #C9A353;
+  border-radius: var(--radius);
+  padding: 26px 20px;
+  text-align: center;
+  color: #FFFFFF;
+  box-shadow: var(--shadow);
+}
+
+.alumni-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: #F2DFAC;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.alumni-slogan {
+  font-family: "Hahmlet", Georgia, serif;
+  font-size: clamp(24px, 6.4vw, 31px);
+  font-weight: 800;
+  color: #FFF4D2;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.alumni-sub {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -630,6 +666,13 @@ body {
     <div class="poster-frame">
       <img src="poster.jpg" alt="2027 데일카네기 포항CEO 독서클럽 회원모집 포스터">
     </div>
+  </section>
+
+  <!-- 5. Alumni Slogan Closing Banner -->
+  <section class="alumni-banner">
+    <div class="alumni-eyebrow">2027 포항카네기 총동문회 슬로건</div>
+    <p class="alumni-slogan">“카네기답게, 나답게”</p>
+    <p class="alumni-sub">데일카네기 포항CEO 독서클럽</p>
   </section>
 </main>
 
