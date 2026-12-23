@@ -357,10 +357,12 @@ body {
 }
 
 .btn-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display: block;
   margin-top: 14px;
+}
+
+.btn-row .btn {
+  width: 100%;
 }
 
 .btn {
@@ -588,12 +590,7 @@ body {
       <div class="holder">예금주 · <strong>박지은(카네기 독서클럽)</strong></div>
     </div>
     <div class="btn-row">
-      <button class="btn btn-primary" type="button" id="copyAcctBtn">계좌번호 선택</button>
-      <button class="btn btn-secondary" type="button" id="copyNoticeBtn">단톡방 공지 보기</button>
-    </div>
-    <div id="noticeBox" class="notice-box" hidden>
-      <div class="notice-label">아래 문구를 길게 눌러 복사해 단톡방에 붙여넣으세요</div>
-      <textarea id="noticeArea" class="notice-area" readonly rows="11"></textarea>
+      <button class="btn btn-primary" type="button" id="copyAcctBtn">계좌번호 선택 · 복사</button>
     </div>
     <p class="hint">입금하실 때 보내는 분 이름을 <strong>「기수+이름」</strong>(예: 18기 박지은)으로 적어 주시면 빠르게 확인됩니다.</p>
   </article>
@@ -817,15 +814,18 @@ body {
     tryCopyText(BANK + " " + ACCT + " " + HOLDER, "계좌번호를 복사했어요!");
   });
 
-  document.getElementById("copyNoticeBtn").addEventListener("click", () => {
-    noticeArea.value = buildKakaoNotice();
-    noticeBox.hidden = !noticeBox.hidden;
-    if (!noticeBox.hidden) {
-      noticeArea.focus();
-      noticeArea.select();
-      tryCopyText(noticeArea.value, "단톡방 공지를 복사했어요!");
-    }
-  });
+  const copyNoticeBtn = document.getElementById("copyNoticeBtn");
+  if (copyNoticeBtn) {
+    copyNoticeBtn.addEventListener("click", () => {
+      noticeArea.value = buildKakaoNotice();
+      noticeBox.hidden = !noticeBox.hidden;
+      if (!noticeBox.hidden) {
+        noticeArea.focus();
+        noticeArea.select();
+        tryCopyText(noticeArea.value, "단톡방 공지를 복사했어요!");
+      }
+    });
+  }
 
   searchInput.addEventListener("input", (e) => {
     query = e.target.value || "";
