@@ -48,7 +48,11 @@ html, body {
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
+
+.nw { white-space: nowrap; }
 
 body {
   padding-bottom: calc(48px + env(safe-area-inset-bottom));
@@ -357,23 +361,21 @@ body {
 }
 
 .sched-row {
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 12px;
-  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
   border-radius: 12px;
   background: var(--bg);
   border: 1px solid var(--line);
-  align-items: start;
 }
 
 .sched-time {
   font-family: "JetBrains Mono", "Pretendard", monospace;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--gold);
   white-space: nowrap;
-  padding-top: 2px;
 }
 
 .sched-main {
@@ -550,20 +552,20 @@ body {
           <span class="sched-time">17:00~18:20</span>
           <div>
             <div class="sched-main">함께하는 식사 (비빔밥)</div>
-            <div class="sched-sub">모쿠 (MOKU) · 포항시 남구 대이로 4 (더퀸에서 철길방면 20m)</div>
+            <div class="sched-sub">모쿠(MOKU) · 포항시 남구 대이로 4<br>(더퀸에서 철길방면 20m)</div>
           </div>
         </li>
         <li class="sched-row">
           <span class="sched-time">18:30~19:00</span>
           <div>
-            <div class="sched-main">제11대·12대 회장 이·취임식</div>
-            <div class="sched-sub">더퀸 4층 파빌리온 홀 · 이임 임시우 / 취임 손영미</div>
+            <div class="sched-main">제11·12대 회장 <span class="nw">이·취임식</span></div>
+            <div class="sched-sub">더퀸 4층 파빌리온 홀<br>이임 임시우 · 취임 손영미</div>
           </div>
         </li>
         <li class="sched-row">
           <span class="sched-time">19:10~20:00</span>
           <div>
-            <div class="sched-main">초청 저자 특강 · 『여여한 사람들』</div>
+            <div class="sched-main">초청 저자 특강 · <span class="nw">『여여한 사람들』</span></div>
             <div class="sched-sub">김도일 소설가</div>
           </div>
         </li>
