@@ -227,6 +227,84 @@ body {
 }
 .thank-note strong { color: var(--plum); }
 
+.bank-box {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+
+.bank-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.acct-num {
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin-bottom: 6px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.holder {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.btn-copy {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #42215B;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-copy:active { transform: scale(0.99); }
+
+.acct-hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: #42215B;
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 99;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* Schedule Card */
 .section-body {
   padding: 18px 20px;
@@ -366,7 +444,7 @@ body {
 <header class="hero">
   <div class="hero-eyebrow">2027년 1월 6일(수) · 이·취임식</div>
   <h1>데일카네기 포항CEO 독서클럽<br>소중한 찬조 감사합니다</h1>
-  <p class="hero-sub">행사를 빛내 주신 따뜻한 마음에 깊이 감사드립니다.</p>
+  <p class="hero-sub">행사를 빛내 주실 따뜻한 마음에 깊이 감사드립니다.</p>
 </header>
 
 <main class="wrap">
@@ -384,7 +462,21 @@ body {
     </div>
   </section>
 
-  <!-- 2. Event Schedule Summary -->
+  <!-- 2. Sponsor Account Card -->
+  <section class="card">
+    <div class="section-body">
+      <h2 class="section-title">찬조 계좌 안내</h2>
+      <div class="bank-box">
+        <div class="bank-name">NH농협</div>
+        <div class="acct-num" id="acctText">351-1417-4232-23</div>
+        <div class="holder">예금주 · <strong>박지은(카네기 독서클럽)</strong></div>
+      </div>
+      <button class="btn-copy" type="button" id="copyAcctBtn">계좌번호 선택 · 복사</button>
+      <p class="acct-hint">입금하실 때 보내는 분 이름을 <strong>「기수+성함」</strong>으로 적어 주시면 감사하겠습니다.</p>
+    </div>
+  </section>
+
+  <!-- 3. Event Schedule Summary -->
   <section class="card">
     <div class="section-body">
       <h2 class="section-title">행사 일정 · 장소 안내</h2>
@@ -461,8 +553,45 @@ body {
   </section>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (() => {
+  const ACCT = "351-1417-4232-23";
+  const BANK = "농협";
+  const HOLDER = "박지은(카네기 독서클럽)";
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
+  }
+
+  document.getElementById("copyAcctBtn").addEventListener("click", () => {
+    const el = document.getElementById("acctText");
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (_) {}
+    const ta = document.createElement("textarea");
+    ta.value = BANK + " " + ACCT + " " + HOLDER;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    showToast(ok ? "계좌번호를 복사했어요!" : "길게 눌러 복사해 주세요");
+  });
+
   const SPONSORS = [
     {
       gen: "17기",
