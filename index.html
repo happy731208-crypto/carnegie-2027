@@ -163,10 +163,7 @@ body {
   background: linear-gradient(135deg, #42215B 0%, #5A3A7A 100%);
   color: #FFFFFF;
   padding: 18px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  text-align: center;
 }
 
 .roster-head h2 {
@@ -562,7 +559,6 @@ body {
   <section class="card roster-card">
     <div class="roster-head">
       <h2>27년 연회비 입금 명단</h2>
-      <span id="visibleCount" class="roster-count-pill">총 9명</span>
     </div>
 
     <div class="roster-body">
@@ -754,7 +750,9 @@ body {
       list.sort((a, b) => a.order - b.order);
     }
 
-    visibleCount.textContent = q ? ("검색 " + list.length + "명") : ("총 " + count + "명");
+    if (visibleCount) {
+      visibleCount.textContent = q ? ("검색 " + list.length + "명") : ("총 " + count + "명");
+    }
     ledgerList.textContent = "";
 
     if (!list.length) {
