@@ -307,17 +307,12 @@ body {
 }
 
 .row-phone {
-  display: inline-block;
+  display: block;
   margin-top: 2px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
-  color: var(--plum);
-  text-decoration: none;
-  font-weight: 600;
+  color: var(--ink-muted);
   letter-spacing: -0.01em;
-}
-.row-phone:hover, .row-phone:active {
-  text-decoration: underline;
 }
 
 .row-no {
@@ -912,10 +907,9 @@ body {
       }
 
       if (m.phone) {
-        const tel = document.createElement("a");
+        const tel = document.createElement("span");
         tel.className = "row-phone";
-        tel.href = "tel:" + m.phone.replace(/[^0-9]/g, "");
-        tel.textContent = "📞 " + m.phone;
+        tel.textContent = m.phone;
         main.appendChild(tel);
       }
 
