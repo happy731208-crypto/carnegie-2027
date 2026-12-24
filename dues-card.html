@@ -756,23 +756,23 @@ body {
   const HOLDER = "박지은(카네기 독서클럽)";
 
   const SEED_MEMBERS = [
-    { id: "m_001", order: 1, name: "이선경", gen: 23, org: "포항시청 그린웨이추진과 팀장", phone: "010-3520-1751" },
-    { id: "m_002", order: 2, name: "조정선", gen: 18, org: "대구한의대 교수", phone: "010-9834-9845" },
-    { id: "m_003", order: 3, name: "박재연", gen: 17, org: "크린토피아코인워시 흥해점 대표", phone: "010-5780-2988" },
-    { id: "m_004", order: 4, name: "박지은", gen: 18, org: "흥해농협 초곡지점 지점장", phone: "010-2502-1159" },
-    { id: "m_005", order: 5, name: "임시우", gen: 15, org: "POREMCO 대표", phone: "010-3544-7067" },
-    { id: "m_006", order: 6, name: "손영미", gen: 17, org: "BAZO 대표", phone: "010-5132-5700" },
-    { id: "m_007", order: 7, name: "김명호", gen: 27, org: "대경공인중개사사무소 대표", phone: "010-8841-6231" },
-    { id: "m_008", order: 8, name: "한지웅", gen: 25, org: "세무회계 상생 대표", phone: "010-9300-0087" },
-    { id: "m_009", order: 9, name: "김지민", gen: 26, org: "현대해상 팀장", phone: "010-2514-5513" },
-    { id: "m_010", order: 10, name: "손기석", gen: 25, org: "동양건설주식회사 이사", phone: "010-9692-1344" },
-    { id: "m_011", order: 11, name: "안성희", gen: 20, org: "(주)코슈코 대표", phone: "010-2521-4186" },
-    { id: "m_012", order: 12, name: "김정희", gen: 15, org: "티지헤어샵 대표", phone: "010-9105-2113" },
-    { id: "m_013", order: 13, name: "김인숙", gen: 27, org: "연일마취통증의학과의원 팀장", phone: "010-4361-4237" },
-    { id: "m_014", order: 14, name: "서정학", gen: 14, org: "씨티씨 하이드로릭 대표", phone: "010-3816-4693" },
-    { id: "m_015", order: 15, name: "최재연", gen: 10, org: "(주)대동개발 대표", phone: "010-6602-5677" },
-    { id: "m_016", order: 16, name: "김순옥", gen: 27, org: "좋은선린병원 팀장", phone: "010-7373-3250" },
-    { id: "m_017", order: 17, name: "조재원", gen: 27, org: "르노코리아북포항대리점 팀장", phone: "010-3824-9132" }
+    { id: "m_001", order: 1, name: "이선경", gen: 23, org: "포항시청 그린웨이추진과 팀장" },
+    { id: "m_002", order: 2, name: "조정선", gen: 18, org: "대구한의대 교수" },
+    { id: "m_003", order: 3, name: "박재연", gen: 17, org: "크린토피아코인워시 흥해점 대표" },
+    { id: "m_004", order: 4, name: "박지은", gen: 18, org: "흥해농협 초곡지점 지점장" },
+    { id: "m_005", order: 5, name: "임시우", gen: 15, org: "POREMCO 대표" },
+    { id: "m_006", order: 6, name: "손영미", gen: 17, org: "BAZO 대표" },
+    { id: "m_007", order: 7, name: "김명호", gen: 27, org: "대경공인중개사사무소 대표" },
+    { id: "m_008", order: 8, name: "한지웅", gen: 25, org: "세무회계 상생 대표" },
+    { id: "m_009", order: 9, name: "김지민", gen: 26, org: "현대해상 팀장" },
+    { id: "m_010", order: 10, name: "손기석", gen: 25, org: "동양건설주식회사 이사" },
+    { id: "m_011", order: 11, name: "안성희", gen: 20, org: "(주)코슈코 대표" },
+    { id: "m_012", order: 12, name: "김정희", gen: 15, org: "티지헤어샵 대표" },
+    { id: "m_013", order: 13, name: "김인숙", gen: 27, org: "연일마취통증의학과의원 팀장" },
+    { id: "m_014", order: 14, name: "서정학", gen: 14, org: "씨티씨 하이드로릭 대표" },
+    { id: "m_015", order: 15, name: "최재연", gen: 10, org: "(주)대동개발 대표" },
+    { id: "m_016", order: 16, name: "김순옥", gen: 27, org: "좋은선린병원 팀장" },
+    { id: "m_017", order: 17, name: "조재원", gen: 27, org: "르노코리아북포항대리점 팀장" }
   ];
 
   function loadMembers() {
@@ -906,13 +906,6 @@ body {
         main.appendChild(org);
       }
 
-      if (m.phone) {
-        const tel = document.createElement("span");
-        tel.className = "row-phone";
-        tel.textContent = m.phone;
-        main.appendChild(tel);
-      }
-
       const gen = document.createElement("span");
       gen.className = "row-gen";
       gen.textContent = m.gen + "기";
@@ -954,7 +947,6 @@ body {
     list.forEach((m, i) => {
       const parts = [(i + 1) + ". " + m.name + " " + m.gen + "기"];
       if (m.org) parts.push(m.org);
-      if (m.phone) parts.push(m.phone);
       lines.push(parts.join(" · "));
     });
     return lines.join("\n");
