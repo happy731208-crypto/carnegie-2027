@@ -388,9 +388,7 @@ body {
 }
 
 .btn-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display: block;
   margin-top: 14px;
 }
 
@@ -644,6 +642,13 @@ body {
       </div>
 
       <ul class="ledger" id="ledgerList"></ul>
+      <div style="margin-top:14px;">
+        <button class="btn btn-secondary" type="button" id="copyListBtn" style="width:100%;">명단만 복사하기</button>
+      </div>
+      <div id="listCopyBox" class="notice-box" hidden>
+        <div class="notice-label">자동 복사가 안 되면 아래 명단을 길게 눌러 복사하세요</div>
+        <textarea id="listCopyArea" class="notice-area" readonly rows="10"></textarea>
+      </div>
     </div>
   </section>
 
@@ -678,11 +683,6 @@ body {
     </div>
     <div class="btn-row">
       <button class="btn btn-primary" type="button" id="copyAcctBtn">계좌번호 선택 · 복사</button>
-      <button class="btn btn-secondary" type="button" id="copyNoticeBtn">단톡방 공지 보기</button>
-    </div>
-    <div id="noticeBox" class="notice-box" hidden>
-      <div class="notice-label">아래 문구를 길게 눌러 복사해 단톡방에 붙여넣으세요</div>
-      <textarea id="noticeArea" class="notice-area" readonly rows="11"></textarea>
     </div>
     <p class="hint">입금하실 때 보내는 분 이름을 <strong>「기수+이름」</strong>(예: 18기 박지은)으로 적어 주시면 빠르게 확인됩니다.</p>
   </article>
@@ -902,21 +902,37 @@ body {
     return lines.join("\n");
   }
 
+  function buildMembersOnlyText() {
+    const list = allMembers.slice().sort((a, b) => {
+      if (sortMode === "gen") return (a.gen - b.gen) || a.name.localeCompare(b.name, "ko");
+      if (sortMode === "name") return a.name.localeCompare(b.name, "ko");
+      return (a.order || 0) - (b.order || 0);
+    });
+    const lines = ["27년 연회비 입금 명단 (총 " + list.length + "명)"];
+    list.forEach((m, i) => {
+      lines.push((i + 1) + ". " + m.name + " " + m.gen + "기");
+    });
+    return lines.join("\n");
+  }
+
   document.getElementById("copyAcctBtn").addEventListener("click", () => {
     const acctEl = document.getElementById("acctText");
     selectElementText(acctEl);
     tryCopyText(BANK + " " + ACCT + " " + HOLDER, "계좌번호를 복사했어요!");
   });
 
-  const copyNoticeBtn = document.getElementById("copyNoticeBtn");
-  if (copyNoticeBtn) {
-    copyNoticeBtn.addEventListener("click", () => {
-      noticeArea.value = buildKakaoNotice();
-      noticeBox.hidden = !noticeBox.hidden;
-      if (!noticeBox.hidden) {
-        noticeArea.focus();
-        noticeArea.select();
-        tryCopyText(noticeArea.value, "단톡방 공지를 복사했어요!");
+  const copyListBtn = document.getElementById("copyListBtn");
+  const listCopyBox = document.getElementById("listCopyBox");
+  const listCopyArea = document.getElementById("listCopyArea");
+  if (copyListBtn && listCopyBox && listCopyArea) {
+    copyListBtn.addEventListener("click", () => {
+      const txt = buildMembersOnlyText();
+      listCopyArea.value = txt;
+      listCopyBox.hidden = !listCopyBox.hidden;
+      if (!listCopyBox.hidden) {
+        listCopyArea.focus();
+        listCopyArea.select();
+        tryCopyText(txt, "명단만 복사했어요!");
       }
     });
   }
