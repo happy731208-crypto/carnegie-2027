@@ -292,6 +292,20 @@ body {
   border-bottom: 1px solid var(--line-soft);
 }
 
+.row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row-org {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.38;
+  word-break: keep-all;
+}
+
 .row-no {
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
@@ -633,7 +647,7 @@ body {
 
     <div class="roster-body">
       <div class="controls">
-        <input class="search-input" type="search" id="searchInput" placeholder="이름 또는 기수 검색 (예: 18기)">
+        <input class="search-input" type="search" id="searchInput" placeholder="이름, 기수, 직장 검색 (예: 18기)">
         <div class="sort-tabs" role="tablist" aria-label="정렬 방식">
           <button class="sort-btn active" type="button" data-sort="order">입금순</button>
           <button class="sort-btn" type="button" data-sort="gen">기수순</button>
@@ -733,23 +747,23 @@ body {
   const HOLDER = "박지은(카네기 독서클럽)";
 
   const SEED_MEMBERS = [
-    { id: "m_001", order: 1, name: "이선경", gen: 23 },
-    { id: "m_002", order: 2, name: "조정선", gen: 18 },
-    { id: "m_003", order: 3, name: "박재연", gen: 17 },
-    { id: "m_004", order: 4, name: "박지은", gen: 18 },
-    { id: "m_005", order: 5, name: "임시우", gen: 15 },
-    { id: "m_006", order: 6, name: "손영미", gen: 17 },
-    { id: "m_007", order: 7, name: "김명호", gen: 27 },
-    { id: "m_008", order: 8, name: "한지웅", gen: 25 },
-    { id: "m_009", order: 9, name: "김지민", gen: 26 },
-    { id: "m_010", order: 10, name: "손기석", gen: 25 },
-    { id: "m_011", order: 11, name: "안성희", gen: 20 },
-    { id: "m_012", order: 12, name: "김정희", gen: 15 },
-    { id: "m_013", order: 13, name: "김인숙", gen: 27 },
-    { id: "m_014", order: 14, name: "서정학", gen: 14 },
-    { id: "m_015", order: 15, name: "최재연", gen: 10 },
-    { id: "m_016", order: 16, name: "김순옥", gen: 27 },
-    { id: "m_017", order: 17, name: "조재원", gen: 27 }
+    { id: "m_001", order: 1, name: "이선경", gen: 23, org: "포항시청 그린웨이추진과 팀장" },
+    { id: "m_002", order: 2, name: "조정선", gen: 18, org: "대구한의대 교수" },
+    { id: "m_003", order: 3, name: "박재연", gen: 17, org: "크린토피아코인워시 흥해점 대표" },
+    { id: "m_004", order: 4, name: "박지은", gen: 18, org: "흥해농협 초곡지점 지점장" },
+    { id: "m_005", order: 5, name: "임시우", gen: 15, org: "POREMCO 대표" },
+    { id: "m_006", order: 6, name: "손영미", gen: 17, org: "BAZO 대표" },
+    { id: "m_007", order: 7, name: "김명호", gen: 27, org: "대경공인중개사사무소 대표" },
+    { id: "m_008", order: 8, name: "한지웅", gen: 25, org: "세무회계 상생 대표" },
+    { id: "m_009", order: 9, name: "김지민", gen: 26, org: "현대해상 팀장" },
+    { id: "m_010", order: 10, name: "손기석", gen: 25, org: "동양건설주식회사 이사" },
+    { id: "m_011", order: 11, name: "안성희", gen: 20, org: "(주)코슈코 대표" },
+    { id: "m_012", order: 12, name: "김정희", gen: 15, org: "티지헤어샵 대표" },
+    { id: "m_013", order: 13, name: "김인숙", gen: 27, org: "연일마취통증의학과의원 팀장" },
+    { id: "m_014", order: 14, name: "서정학", gen: 14, org: "씨티씨 하이드로릭 대표" },
+    { id: "m_015", order: 15, name: "최재연", gen: 10, org: "(주)대동개발 대표" },
+    { id: "m_016", order: 16, name: "김순옥", gen: 27, org: "좋은선린병원 팀장" },
+    { id: "m_017", order: 17, name: "조재원", gen: 27, org: "르노코리아북포항대리점 팀장" }
   ];
 
   function loadMembers() {
@@ -835,7 +849,8 @@ body {
     const list = allMembers.filter((m) => {
       if (!q) return true;
       const genStr = m.gen + "기";
-      return m.name.toLowerCase().includes(q) || genStr.includes(q) || String(m.gen).includes(q);
+      const orgStr = (m.org || "").toLowerCase();
+      return m.name.toLowerCase().includes(q) || genStr.includes(q) || String(m.gen).includes(q) || orgStr.includes(q);
     });
 
     if (sortMode === "gen") {
@@ -867,16 +882,27 @@ body {
       no.className = "row-no";
       no.textContent = String(idx + 1);
 
+      const main = document.createElement("div");
+      main.className = "row-main";
+
       const name = document.createElement("span");
       name.className = "row-name";
       name.textContent = m.name;
+      main.appendChild(name);
+
+      if (m.org) {
+        const org = document.createElement("span");
+        org.className = "row-org";
+        org.textContent = m.org;
+        main.appendChild(org);
+      }
 
       const gen = document.createElement("span");
       gen.className = "row-gen";
       gen.textContent = m.gen + "기";
 
       li.appendChild(no);
-      li.appendChild(name);
+      li.appendChild(main);
       li.appendChild(gen);
       ledgerList.appendChild(li);
     });
@@ -910,7 +936,7 @@ body {
     });
     const lines = ["27년 연회비 입금 명단 (총 " + list.length + "명)"];
     list.forEach((m, i) => {
-      lines.push((i + 1) + ". " + m.name + " " + m.gen + "기");
+      lines.push((i + 1) + ". " + m.name + " " + m.gen + "기" + (m.org ? " · " + m.org : ""));
     });
     return lines.join("\n");
   }
