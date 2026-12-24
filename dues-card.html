@@ -388,7 +388,9 @@ body {
 }
 
 .btn-row {
-  display: block;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   margin-top: 14px;
 }
 
@@ -676,6 +678,11 @@ body {
     </div>
     <div class="btn-row">
       <button class="btn btn-primary" type="button" id="copyAcctBtn">계좌번호 선택 · 복사</button>
+      <button class="btn btn-secondary" type="button" id="copyNoticeBtn">단톡방 공지 보기</button>
+    </div>
+    <div id="noticeBox" class="notice-box" hidden>
+      <div class="notice-label">아래 문구를 길게 눌러 복사해 단톡방에 붙여넣으세요</div>
+      <textarea id="noticeArea" class="notice-area" readonly rows="11"></textarea>
     </div>
     <p class="hint">입금하실 때 보내는 분 이름을 <strong>「기수+이름」</strong>(예: 18기 박지은)으로 적어 주시면 빠르게 확인됩니다.</p>
   </article>
