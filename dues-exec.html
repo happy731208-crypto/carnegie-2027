@@ -786,11 +786,14 @@ body {
           if (!raw) continue;
           const parsed = JSON.parse(raw);
           if (parsed && parsed.name && parsed.gen !== undefined) {
+            const existing = map.get(key);
+            const orgVal = parsed.org ? String(parsed.org).trim() : (existing && existing.org ? existing.org : "");
             map.set(key, {
               id: key,
-              order: Number(parsed.order) || 999,
+              order: Number(parsed.order) || (existing ? existing.order : 999),
               name: String(parsed.name).trim(),
-              gen: Number(parsed.gen)
+              gen: Number(parsed.gen),
+              org: orgVal
             });
           }
         }
