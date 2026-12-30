@@ -485,6 +485,14 @@ html, body {
   font-size: 11.5px;
 }
 
+/* 실시간 생일이 들어오면 "1973년 · 12월 8일 (음력)"처럼 길어져 카드 안에서 줄바꿈 허용 */
+.name-card .pill-ok {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+  padding: 5px 10px;
+}
+
 .name-card-note {
   font-size: 12px;
   font-weight: 700;
@@ -725,6 +733,133 @@ html, body {
   </footer>
 
 </main>
+
+<script>
+/* 실시간 생일 반영: 공개용 시트(성함·출생연도·생일 월·일·양력/음력 4칸만 있는 시트)를 읽어
+   카드의 "입력 대기" / "생일 확인 중" 칩을 생일로 바꿔 끼웁니다.
+   네트워크·시트 오류, #REF!(액세스 허용 전)일 때는 위 정적 목록을 그대로 둡니다. */
+(function () {
+  var LIVE_CSV = 'https://docs.google.com/spreadsheets/d/1zNxMN5z2wpt-VB1wxi-tcgKiWx0oWsnTfynYW2Cr_gU/gviz/tq?tqx=out:csv&sheet=%EC%83%9D%EC%9D%BC';
+  if (!LIVE_CSV) return;
+
+  function norm(s) { return String(s || '').replace(/\s+/g, ''); }
+
+  function parseCSV(t) {
+    var rows = [], row = [], c = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (q) {
+        if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; }
+        else c += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(c); c = ''; }
+      else if (ch === '\n') { row.push(c); rows.push(row); row = []; c = ''; }
+      else if (ch !== '\r') c += ch;
+    }
+    if (c.length || row.length) { row.push(c); rows.push(row); }
+    return rows;
+  }
+
+  // 1973년 · 12월 8일 (음력) / 출생연도가 비면 12월 8일 (음력)
+  function fmt(d) {
+    var md = d.md || '';
+    var m = md.match(/(\d{1,2})\s*(?:월|[.\-\/])\s*(\d{1,2})/);
+    if (m) md = parseInt(m[1], 10) + '월 ' + parseInt(m[2], 10) + '일';
+    if (!md || md.charAt(0) === '#') return '';
+    var y = (d.year || '').replace(/[^0-9]/g, '');
+    if (y.length === 2) y = '19' + y;
+    if (y.length !== 4) y = '';
+    var cal = d.cal || '';
+    var tail = (cal === '양력' || cal === '음력') ? ' (' + cal + ')' : '';
+    return y ? (y + '년 · ' + md + tail) : (md + tail);
+  }
+
+  function load() {
+    return fetch(LIVE_CSV + '&_=' + Date.now(), { cache: 'no-store', credentials: 'omit' })
+      .then(function (x) { return x.ok ? x.text() : ''; })
+      .then(function (t) { if (t) apply(parseCSV(t)); });
+  }
+
+  function apply(rows) {
+    if (!rows || rows.length < 2) return;
+    var head = rows[0].map(function (s) { return String(s).replace(/^\uFEFF/, '').trim(); });
+    var idx = { name: -1, year: -1, md: -1, cal: -1 };
+    head.forEach(function (h, i) {
+      if (h.indexOf('성함') === 0) idx.name = i;
+      else if (h.indexOf('출생연도') === 0) idx.year = i;
+      else if (h.indexOf('생일') === 0) idx.md = i;
+      else if (h.indexOf('양력') === 0) idx.cal = i;
+    });
+    if (idx.name < 0 || idx.md < 0) return;
+
+    // 같은 이름이 여러 번이면 아래(나중에 접수된) 행이 남도록 덮어씁니다.
+    var byName = {};
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r];
+      var n = norm(row[idx.name]);
+      if (!n || n.charAt(0) === '#') continue;
+      var md = String(row[idx.md] || '').trim();
+      if (!md || md.charAt(0) === '#') continue;
+      byName[n] = {
+        year: idx.year >= 0 ? String(row[idx.year] || '').trim() : '',
+        md: md,
+        cal: idx.cal >= 0 ? String(row[idx.cal] || '').trim() : ''
+      };
+    }
+
+    // 1~6대 확정 회장: "생일 확인 중" 칩을 생일로 바꾸고, 없던 분은 생일 칩을 덧붙입니다.
+    document.querySelectorAll('.timeline .tl-item').forEach(function (li) {
+      var nameEl = li.querySelector('.tl-name');
+      var d = byName[norm(nameEl ? nameEl.textContent : '')];
+      var txt = d ? fmt(d) : '';
+      if (!txt) return;
+      var pills = li.querySelector('.tl-pills');
+      if (!pills) return;
+      var wait = pills.querySelector('.pill-wait');
+      if (wait) {
+        wait.textContent = txt;
+        wait.className = 'pill pill-ok pill-bday';
+      } else if (!pills.querySelector('.pill-bday')) {
+        var s = document.createElement('span');
+        s.className = 'pill pill-ok pill-bday';
+        s.textContent = txt;
+        pills.appendChild(s);
+      }
+    });
+
+    // 7대 이후 카드: "입력 대기" 칩을 생일로 바꾸고, 인원 배지를 갱신합니다.
+    var grid = document.querySelector('.name-grid');
+    if (!grid) return;
+    var cards = grid.querySelectorAll('.name-card');
+    var total = cards.length, done = 0;
+    cards.forEach(function (li) {
+      var nameEl = li.querySelector('.name-card-name');
+      var d = byName[norm(nameEl ? nameEl.textContent : '')];
+      var txt = d ? fmt(d) : '';
+      var pill = li.querySelector('.pill-wait');
+      if (!txt || !pill) return;
+      pill.textContent = txt;
+      pill.className = 'pill pill-ok pill-bday';
+      done++;
+    });
+    var tag = document.querySelector('#pending-title .h2-tag');
+    if (tag && done > 0) {
+      if (done >= total) {
+        tag.textContent = total + '명 입력 완료';
+        tag.className = 'h2-tag h2-tag--ok';
+        var h2 = document.getElementById('pending-title');
+        if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) {
+          h2.firstChild.nodeValue = h2.firstChild.nodeValue.replace('확인 중', '확인 완료');
+        }
+      } else {
+        tag.textContent = total + '명 중 ' + done + '명 입력 완료';
+      }
+    }
+  }
+
+  try { load().catch(function () {}); } catch (e) {}
+})();
+</script>
 
 </body>
 </html>
