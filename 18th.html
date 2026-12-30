@@ -159,7 +159,7 @@ html, body {
   color: #374151;
 }
 
-.hero .btn-cta {
+.hero .cta-panel {
   margin-top: 6px;
 }
 
@@ -207,6 +207,58 @@ html, body {
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-muted);
+}
+
+/* ── Birthday CTA callout panel ───────────────────── */
+.cta-panel {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 16px 12px 14px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 2px solid #E05A3A;
+  box-shadow: 0 12px 28px rgba(224, 90, 58, 0.20), 0 2px 6px rgba(140, 90, 60, 0.10);
+  text-align: center;
+}
+
+.cta-label {
+  margin: 0;
+  font-size: clamp(15px, 4.2vw, 16px);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #B83E22;
+}
+
+.cta-panel .btn-cta {
+  min-height: 64px;
+  margin-top: 0;
+  padding: 14px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #D94D2B 0%, #C53D1E 100%);
+  box-shadow: 0 10px 22px rgba(197, 61, 30, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+@media (hover: hover) {
+  .cta-panel .btn-cta:hover {
+    box-shadow: 0 12px 26px rgba(197, 61, 30, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+}
+
+.cta-panel .cta-hint {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4B5563;
 }
 
 /* ── Section headings ─────────────────────────────── */
@@ -458,15 +510,6 @@ html, body {
   text-align: center;
 }
 
-.cta-title {
-  margin: 0;
-  font-size: clamp(17px, 4.7vw, 20px);
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  color: #9E3517;
-}
-
 /* ── Footer ───────────────────────────────────────── */
 .site-footer {
   display: flex;
@@ -520,7 +563,7 @@ html, body {
   .name-card { padding: 18px 18px 19px; gap: 10px; }
 
   .cta-card { padding: 30px 28px 26px; gap: 14px; }
-  .cta-card .btn-cta { max-width: 480px; }
+  .cta-panel { padding: 22px 20px 20px; gap: 14px; }
 }
 </style>
 </head>
@@ -535,8 +578,11 @@ html, body {
     <p class="hero-sub">생년월일 &amp; 회장 순서 안내</p>
     <p class="hero-slogan">“카네기답게, 18기답게”</p>
     <p class="hero-lead">2021년 12월 수료 이후 1년씩 이어 가는 18기 회장 순서와 동기 생일을 한눈에 정리한 페이지입니다. 1~6대(27년 조정선 회장까지)는 확정, 7대 이후는 생년월일 확인 후 나이순으로 정해집니다.</p>
-    <a class="btn btn-cta" id="form-cta-top" href="https://docs.google.com/forms/d/e/1FAIpQLScauDDBtntiQp5uZLUuzqN3YLwTFxJvKMN5FzgKyI8JX2yxGA/viewform" target="_blank" rel="noopener">생년월일 직접 입력하기</a>
-    <p class="cta-hint">버튼을 누르면 입력 폼이 열립니다. 이름과 생년월일을 적어 주세요.</p>
+    <div class="cta-panel">
+      <p class="cta-label">▼ 여기를 눌러서 생년월일을 입력해 주세요</p>
+      <a class="btn btn-cta" id="form-cta-top" href="https://docs.google.com/forms/d/e/1FAIpQLScauDDBtntiQp5uZLUuzqN3YLwTFxJvKMN5FzgKyI8JX2yxGA/viewform" target="_blank" rel="noopener">여기를 눌러 생년월일 입력하기 →</a>
+      <p class="cta-hint">구글 메일 · 로그인 없이 30초면 입력 끝!</p>
+    </div>
   </section>
 
   <!-- Section 1: confirmed presidents timeline -->
@@ -665,9 +711,11 @@ html, body {
 
   <!-- Bottom CTA -->
   <section class="cta-card" aria-label="생년월일 입력">
-    <p class="cta-title">구글 메일(로그인) 없이 30초면 입력 끝!</p>
-    <a class="btn btn-cta" id="form-cta-bottom" href="https://docs.google.com/forms/d/e/1FAIpQLScauDDBtntiQp5uZLUuzqN3YLwTFxJvKMN5FzgKyI8JX2yxGA/viewform" target="_blank" rel="noopener">생년월일 직접 입력하기</a>
-    <p class="cta-hint">버튼을 누르면 입력 폼이 열립니다.</p>
+    <div class="cta-panel">
+      <p class="cta-label">▼ 여기를 눌러서 생년월일을 입력해 주세요</p>
+      <a class="btn btn-cta" id="form-cta-bottom" href="https://docs.google.com/forms/d/e/1FAIpQLScauDDBtntiQp5uZLUuzqN3YLwTFxJvKMN5FzgKyI8JX2yxGA/viewform" target="_blank" rel="noopener">여기를 눌러 생년월일 입력하기 →</a>
+      <p class="cta-hint">구글 메일 · 로그인 없이 30초면 입력 끝!</p>
+    </div>
   </section>
 
   <!-- Footer -->
